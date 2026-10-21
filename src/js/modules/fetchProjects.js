@@ -40,6 +40,32 @@ function addProject(name, desc, img_src, directURL, url){
     index = (index + 1) % colors.length;
 }
 
+
+// Sidebar-only destinations. They are pages, not full-screen home showcases;
+// only Selected projects participate in the scroll/neon section index.
+function addExploreLink(project) {
+    const href = project.directURL
+        ? project.url
+        : `/project?${project.name.replaceAll(' ', '-').replaceAll('.', '_')}`;
+    const link = $('<a class="project explore-link" data-pointer></a>');
+    link.text(getTranslation(project.name));
+    link.attr('href', href);
+    link.css({
+        color: 'var(--neon-green-off)',
+        textDecoration: 'none',
+        cursor: 'none'
+    });
+    link.on('click', event => {
+        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (project.directURL) return;
+        event.preventDefault();
+        event.stopPropagation();
+        window.redirectType = 'home-to-project';
+        barba.go(href);
+    });
+    $('.s1 .projects').append(link);
+}
+
 function fetchProjects() {
     index = 0;
     $(".s1 .projects").html("");
@@ -72,7 +98,11 @@ function fetchProjects() {
                                     if(project.name in translations)
                                         if(currentLang in translations[project.name])
                                             desc = translations[project.name][currentLang];
-                                    addProject(project.name, desc, project.image, project.directURL, project.url);
+                                    if (category.category === "Explore") {
+                                        addExploreLink(project);
+                                    } else {
+                                        addProject(project.name, desc, project.image, project.directURL, project.url);
+                                    }
                                 });
                             });
                             // Fit in the same task as insertion: the intro

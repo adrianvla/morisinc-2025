@@ -1,0 +1,15 @@
+[
+  {
+    "id": "cpu-diploma-booklet",
+    "title": "64-bit CPU report",
+    "date": null,
+    "period": "2024–2025",
+    "url": "/project?Writing--cpu-diploma-booklet",
+    "tags": [
+      "processor",
+      "FPGA",
+      "report"
+    ],
+    "summary": "The original French report and English translation of my gymnase diploma project: a 64-bit processor, assembler, and Tetris running on an FPGA."
+  }
+]

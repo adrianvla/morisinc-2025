@@ -72,7 +72,7 @@ async function makeAllHeaders(){
             const $header = $(this);
             const tagName = this.tagName.toLowerCase();
             const headerLevel = parseInt(tagName.charAt(1)); // Extract number from h1, h2, etc.
-            const headerText = $header.text().trim();
+            const headerText = ($header.attr('data-toc') || $header.text()).trim();
 
             if (headerText) {
                 // Create a unique ID for the header if it doesn't have one
@@ -96,7 +96,7 @@ async function makeAllHeaders(){
 
                 // Create the table of contents entry
                 const tocEntry = $(`
-                <div class="project neon toc-item" data-indent="${indentLevel}" data-target="${headerId}" data-header-level="${headerLevel}">${headerText}</div>
+                <div class="project neon toc-item" data-pointer data-indent="${indentLevel}" data-target="${headerId}" data-header-level="${headerLevel}">${headerText}</div>
             `);
 
                 // Add click handler to scroll to the header
@@ -407,7 +407,7 @@ function parseContent(content) {
     parsed = parsed.replace(/\[direct_a href="([^"]+)"\](.*?)\[\/direct_a\]/g, function(match, href, text) {
         return `<a href="${href}" data-pointer>${text}</a>`;
     });
-    parsed = parsed.replace(/\[reader src="([^"]+)"\](.*?)\[\/reader\]/g, function(match, src, text) {
+    parsed = parsed.replace(/\[reader src="([^"]+)"(?: pdf="([^"]+)")?\](.*?)\[\/reader\]/g, function(match, src, pdf, text) {
         return `<div class="reader" data-src="${src}" data-loaded="false">
 <div class="header">
 <div class="controls">
@@ -415,7 +415,7 @@ function parseContent(content) {
 <button class="right" data-pointer>${chevronRightIcon()}</button>
 <span><span>Page:</span> <input type="number" value="0">
 </span></div>
-<div class="controls"><button class="zoom-in" data-pointer>${zoomInIcon()}</button><button class="zoom-out" data-pointer>${zoomOutIcon()}</button><span>${text || "reader.pdf"}</span></div></div>
+<div class="controls"><button class="zoom-in" data-pointer>${zoomInIcon()}</button><button class="zoom-out" data-pointer>${zoomOutIcon()}</button><span>${pdf ? `<a href="${pdf}" target="_blank" rel="noopener" data-pointer>${text || "reader.pdf"}</a>` : text || "reader.pdf"}</span></div></div>
 <div class="content"></div>
 </div>`;
     });
@@ -784,7 +784,7 @@ function generateProject(current_container){
             is404 = true;
             $("title").text("404 Page not Found");
         }
-        const nameOfTitle = p.name.charAt(0).toUpperCase() + p.name.slice(1);
+        const nameOfTitle = p.displayName || (p.name.charAt(0).toUpperCase() + p.name.slice(1));
         $("title").text(getTranslation(nameOfTitle));
         let img_src = ".."+p?.image;
         let content = "";
