@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+<channel>
+  <title>Writing — morisinc.net</title>
+  <link>https://morisinc.net/publications</link>
+  <description>Notes, essays, experiments, and reports by Adrian Vlasov.</description>
+  <language>en</language>
+  <atom:link href="https://morisinc.net/assets/rss.xml" rel="self" type="application/rss+xml"/>
+  <item>
+    <title>64-bit CPU report</title>
+    <link>https://morisinc.net/project?Writing--cpu-diploma-booklet</link>
+    <guid isPermaLink="true">https://morisinc.net/project?Writing--cpu-diploma-booklet</guid>
+    <description>The original French report and English translation of my gymnase diploma project: a 64-bit processor, assembler, and Tetris running on an FPGA.</description>
+    <category>processor</category>
+    <category>FPGA</category>
+    <category>report</category>
+    <content:encoded><![CDATA[<h1>64-bit CPU report</h1>
+<p>I designed a 64-bit processor in Verilog for my Travail de maturité. The project ended with Tetris running on an Artix-7 FPGA, including video output and sound. The report goes through the processor, assembler, hardware, and the decisions I made along the way.</p>
+<p>The French original and English translation are both below. There's also a <a href="https://morisinc.net/project?HS-Diploma-Project">project page</a> with photos.</p>
+<p><a href="https://morisinc.net/assets/booklets/tm2024.pdf">French original</a></p>
+<p><a href="https://morisinc.net/assets/booklets-en/tm2024-en.pdf">English translation</a></p>]]></content:encoded>
+  </item>
+</channel>
+</rss>

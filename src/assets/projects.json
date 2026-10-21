@@ -1,36 +1,313 @@
 [
-  {"category": "Software", "items": [
-    {"name": "mLearn","url": "mlearn.html", "image": "/assets/img/mlearn.webp", "directURL": false, "desc": "An intelligent language learning app that adapts to what you already know"},
-    {"name": "quick!","url": "quick.html", "image": "/assets/img/quick.webp", "directURL": false, "desc": "Plan by the minute: an intelligent task management app to plan projects and tasks automatically using the PERT algorithm."},
-    {"name": "Decks","url": "decks.html", "image": "/assets/img/decks.webp", "directURL": false, "desc": "A LaTeX spaced-repetition online flashcard app."},
-    {"name": "Geo Game","url": "geo-game.html", "image": "/assets/img/geo-game.webp", "directURL": false, "desc": "A mobile friendly multiplayer geography game"},
-    {"name": "mCall","url": "mcall.html", "image": "/assets/img/mcall.webp", "directURL": false, "desc": "Like Google Meet, but you can choose who you want to speak & connect to in a meeting, end-to-end encrypted."}
-  ]},
-  {"category": "Research", "items": [
-    {"name": "HS Diploma Project","url": "tm2024.html", "image": "/assets/img/tm2024.jpg", "directURL": false, "desc": "My High School Diploma Project: Designing and implementing a novel CPU architecture, a platform using it and porting a game to it."}
-
-  ]},
-  {"category": "Hardware", "items": [
-    {"name": "Smart Clock","url": "clock.html", "image": "/assets/img/clock.png", "directURL": false, "desc":  "A Matrix clock built on Raspberry Pi Zero"},
-    {"name": "IoT Home Automation","url": "iot.html", "image": "/assets/img/iot.webp", "directURL": false, "desc":  "Like Apple Home Kit, but free and for raspberry-pi."}
-  ]},
-  {"category": "Design", "items": [
-    {"name": "mlearn.morisinc.net", "url": "https://mlearn.morisinc.net", "image": "/assets/img/mlearn-morisinc-net.png", "directURL": true, "desc": "The website for the mLearn app"},
-    {"name": "morisinc.net", "url": "morisinc-net.html", "image": "/assets/img/morisinc-net.png", "directURL": false, "desc": "This website"},
-    {"name": "meteor-m.com", "url": "https://meteor-m.com", "image": "/assets/img/meteor-m-com.png", "directURL": true, "desc": "Another website I made"}
-  ]},
-  {"category": "Misc", "items": [
-    {"name": "old morisinc.net", "url": "https://m2022.morisinc.net", "image": "/assets/img/old-morisinc-net.png", "directURL": true, "desc": "The older version of this website"},
-    {"name": "8BIT.js","url": "8bit-js.html", "image": "/assets/img/8bitjs.png", "directURL": false, "desc": "A Simple JavaScript Sprite Library for creating retro 8 bit games"},
-    {"name": "M5 Geiger Counter","url": "m5geiger.html", "image": "/assets/img/m5gs.webp", "directURL": false, "desc":  "A Geiger counter based on M5Stack"},
-    {"name": "DynWeb","url": "dynweb.html", "image": "/assets/img/dynweb.webp", "directURL": false, "desc": "Dynamic Website Content: A very simple CMS, using a template or none. Use LibreOffice to write the content."},
-    {"name": "Retro Tetris", "url": "tetris.html", "image": "/assets/img/tetris.png", "directURL": false, "desc": "Original Tetris on the Soviet DVK2M computer. This is a recreation of it."},
-    {"name": "mc website", "url": "https://keke.morisinc.net", "image": "/assets/img/keke-morisinc-net.png", "directURL": true, "desc": "A website dedicated to my Minecraft creations when I was youger"},
-    {"name": "Backdoor.js", "url": "https://github.com/adrianvla/website-backdoor.js", "image": "/assets/img/bdjs.png", "directURL": true, "desc": "Make a loader that puts a script into the website's code. Has a keylogger and a live screen view"}
-  ]},
-  {"category": "HIDDEN", "items": [
-    {"name": "about", "url": "about.html", "image": "/assets/img/5149734.jpg", "directURL": false, "desc": "about"},
-    {"name": "cv", "url": "cv.html", "image": "", "directURL": false, "desc": "cv"},
-    {"name": "publications", "url": "publications.html", "image": "/assets/img/5149734.jpg", "directURL": false, "desc": "publications"}
-  ]}
+  {
+    "category": "Selected",
+    "items": [
+      {
+        "name": "mLearn",
+        "url": "mlearn.html",
+        "image": "/assets/img/mlearn.webp",
+        "directURL": false,
+        "desc": "An immersion app for books and video, with interactive subtitles, OCR and a model of what the learner knows."
+      },
+      {
+        "name": "HS Diploma Project",
+        "url": "tm2024.html",
+        "image": "/assets/img/tm2024.jpg",
+        "directURL": false,
+        "desc": "My 64-bit Verilog processor, its assembler, and Tetris running with video and sound on an FPGA."
+      },
+      {
+        "name": "morisinc.net",
+        "url": "morisinc-net.html",
+        "image": "/assets/img/morisinc-net.png",
+        "directURL": false,
+        "desc": "The website you are using: a custom interface for moving between projects, writing and old experiments."
+      },
+      {
+        "name": "Smart Clock",
+        "url": "clock.html",
+        "image": "/assets/img/clock.png",
+        "directURL": false,
+        "desc": "A programmable Raspberry Pi Zero matrix clock with editable widgets and a browser-based screen editor."
+      }
+    ]
+  },
+  {
+    "category": "Explore",
+    "items": [
+      {
+        "name": "Research",
+        "url": "research.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Questions explored through published research and engineering work."
+      },
+      {
+        "name": "Software",
+        "url": "software.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Software products, applications, and web systems."
+      },
+      {
+        "name": "Hardware",
+        "url": "hardware.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Hardware, embedded systems, and device interfaces."
+      },
+      {
+        "name": "Games",
+        "url": "games.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Games and interactive projects."
+      },
+      {
+        "name": "Libraries",
+        "url": "libraries.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Reusable software libraries and tools."
+      },
+      {
+        "name": "Archive",
+        "url": "archive.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Projects grouped by historical or retired status."
+      },
+      {
+        "name": "Browse",
+        "url": "all-work.html",
+        "image": "",
+        "directURL": false,
+        "desc": "More projects, prototypes, and experiments, including work that never went on GitHub."
+      }
+    ]
+  },
+  {
+    "category": "HIDDEN",
+    "items": [
+      {
+        "name": "All-Work",
+        "url": "all-work.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Compatible alias for the Project Index."
+      },
+      {
+        "name": "Explore",
+        "url": "explore.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Browse published projects by subject and lifecycle."
+      },
+      {
+        "name": "quick!",
+        "url": "quick.html",
+        "image": "/assets/img/quick.webp",
+        "directURL": false,
+        "desc": "A web task planner for scheduling work down to minutes or seconds, using PERT-based planning."
+      },
+      {
+        "name": "Decks",
+        "url": "decks.html",
+        "image": "/assets/img/decks.webp",
+        "directURL": false,
+        "desc": "A flashcard app with LaTeX, images, user-managed Firebase storage, portable .deck files, and box-based repetition."
+      },
+      {
+        "name": "Geo Game",
+        "url": "geo-game.html",
+        "image": "/assets/img/geo-game.webp",
+        "directURL": false,
+        "desc": "A functional Firebase-backed multiplayer geography game; known bugs remain."
+      },
+      {
+        "name": "mCall",
+        "url": "mcall.html",
+        "image": "/assets/img/mcall.webp",
+        "directURL": false,
+        "desc": "A functional historical peer-to-peer conferencing application with participant-controlled connections and known limitations."
+      },
+      {
+        "name": "IoT Home Automation",
+        "url": "iot.html",
+        "image": "/assets/img/iot.webp",
+        "directURL": false,
+        "desc": "A Raspberry Pi home-automation system with a custom browser interface for controlling configured devices; later retired."
+      },
+      {
+        "name": "mLearn website",
+        "url": "https://mlearn.kikan.net",
+        "image": "/assets/img/mlearn-morisinc-net.png",
+        "directURL": true,
+        "desc": "The current website for the mLearn application."
+      },
+      {
+        "name": "meteor-m.com",
+        "url": "https://meteor-m.com",
+        "image": "/assets/img/meteor-m-com.png",
+        "directURL": true,
+        "desc": "A published website using a modified version of DynWeb."
+      },
+      {
+        "name": "2022 morisinc.net",
+        "url": "https://m2022.morisinc.net",
+        "image": "/assets/img/old-morisinc-net.png",
+        "directURL": true,
+        "desc": "A distinct creative website from 2022, preserved as a historical site."
+      },
+      {
+        "name": "8BIT.js",
+        "url": "8bit-js.html",
+        "image": "/assets/img/8bitjs.png",
+        "directURL": false,
+        "desc": "A production-intended JavaScript sprite library using Canvas and sprite sheets, with scrolling, parallax, and particle effects."
+      },
+      {
+        "name": "M5 Geiger Counter",
+        "url": "m5geiger.html",
+        "image": "/assets/img/m5gs.webp",
+        "directURL": false,
+        "desc": "An M5Stack Geiger counter with Wi-Fi logging and a radiation map."
+      },
+      {
+        "name": "DynWeb",
+        "url": "dynweb.html",
+        "image": "/assets/img/dynweb.webp",
+        "directURL": false,
+        "desc": "A small content system that turns authored documents into HTML pages, used by published websites."
+      },
+      {
+        "name": "Retro Tetris",
+        "url": "tetris.html",
+        "image": "/assets/img/tetris.png",
+        "directURL": false,
+        "desc": "A from-scratch recreation of Tetris for the Soviet DVK-2M computer."
+      },
+      {
+        "name": "Minecraft creations website",
+        "url": "https://keke.morisinc.net",
+        "image": "/assets/img/keke-morisinc-net.png",
+        "directURL": true,
+        "desc": "A website documenting Minecraft creations and maps."
+      },
+      {
+        "name": "about",
+        "url": "about.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Background, education, and interests."
+      },
+      {
+        "name": "cv",
+        "url": "cv.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Curriculum vitae."
+      },
+      {
+        "name": "publications",
+        "url": "publications.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Writing: published reports and writing.",
+        "displayName": "Writing"
+      },
+      {
+        "name": "Project Index",
+        "url": "all-work.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Earlier route alias"
+      },
+      {
+        "name": "Minecraft",
+        "url": "minecraft.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Maps, datapacks, servers, and videos from my Minecraft years"
+      },
+      {
+        "name": "Learn Online",
+        "url": "learn-online.html",
+        "image": "",
+        "directURL": false,
+        "desc": "A learning platform I built in grades 9–10"
+      },
+      {
+        "name": "2023 Processor",
+        "url": "processor-2023.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Earlier 32-bit Verilog processor with assembler and graphical emulator"
+      },
+      {
+        "name": "MWatch",
+        "url": "mwatch.html",
+        "image": "",
+        "directURL": false,
+        "desc": "An early GSM wristwatch assembled from repackaged MT2502 hardware"
+      },
+      {
+        "name": "XWatch",
+        "url": "xwatch.html",
+        "image": "",
+        "directURL": false,
+        "desc": "A separate watch UI and firmware built around an M5Stack"
+      },
+      {
+        "name": "Business Card",
+        "url": "business-card.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Electronic nRF52 card with NFC, BLE and motion input"
+      },
+      {
+        "name": "Smart Glasses",
+        "url": "smart-glasses.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Early wearable display experiments, mainly paper and physical mockups"
+      },
+      {
+        "name": "Air Control",
+        "url": "air-control.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Mouse cursor movement between networked Windows PCs"
+      },
+      {
+        "name": "Image Models",
+        "url": "image-models.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Experiments with Stable Diffusion character LoRAs and prompts"
+      },
+      {
+        "name": "Simulation",
+        "url": "simulation.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Verlet physics and voxel rendering experiments"
+      },
+      {
+        "name": "Early Projects",
+        "url": "early-projects.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Selected childhood coding and hardware experiments"
+      },
+      {
+        "name": "Writing--cpu-diploma-booklet",
+        "displayName": "64-bit CPU report",
+        "url": "writing-posts/cpu-diploma-booklet.html",
+        "image": "",
+        "directURL": false,
+        "desc": "The original French report and English translation of my gymnase diploma project: a 64-bit processor, assembler, and Tetris running on an FPGA."
+      }
+    ]
+  }
 ]
