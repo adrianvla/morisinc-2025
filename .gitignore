@@ -4,3 +4,12 @@ Icon
 **/Icon
 .codegraph/
 .playwright-mcp/
+
+WRITING.md
+TIMELINE.md
+COPY_CHANGES.md
+*_AI_NOTES.md
+*_HANDOFF.md
+AGENTS.md
+CLAUDE.md
+GEMINI.md

@@ -42,6 +42,8 @@ export default function initLazyLoad() {
             canvas.className = 'pixelation-canvas';
             wrapper.appendChild(canvas);
         }
+        // Hero images have zero margin; do not inherit the generic section canvas inset.
+        if (img.closest('.project-hero-mosaic')) canvas.style.margin = '0';
         const ctx = canvas.getContext('2d');
         ctx.imageSmoothingEnabled = false;
 
@@ -56,7 +58,7 @@ export default function initLazyLoad() {
             const rect = img.getBoundingClientRect();
             if (!rect.width || !rect.height) return null;
             const cssW = Math.round(rect.width);
-            const cssH = Math.round(img.naturalHeight * (rect.width / img.naturalWidth));
+            const cssH = Math.round(rect.height); // Use the rendered box, including object-fit: cover.
             if (cssW !== lastW || cssH !== lastH) {
                 lastW = cssW; lastH = cssH;
                 canvas.width = cssW * dpr;
@@ -84,7 +86,23 @@ export default function initLazyLoad() {
             offCtx.setTransform(1,0,0,1,0,0);
             offCtx.imageSmoothingEnabled = false;
             offCtx.clearRect(0,0,sampleW,sampleH);
-            try { offCtx.drawImage(source, 0, 0, sampleW, sampleH); } catch(e) { /* drawImage failed on incomplete image; safe to ignore */ }
+            try {
+                const fit = getComputedStyle(img).objectFit;
+                const sourceW = source.naturalWidth || source.videoWidth || source.width;
+                const sourceH = source.naturalHeight || source.videoHeight || source.height;
+                if (fit === 'cover' && sourceW > 0 && sourceH > 0) {
+                    // Match CSS object-fit:cover rather than stretching the full source.
+                    // Otherwise the image appears to jump when this canvas disappears.
+                    const targetRatio = cssW / cssH;
+                    const sourceRatio = sourceW / sourceH;
+                    const sw = sourceRatio > targetRatio ? sourceH * targetRatio : sourceW;
+                    const sh = sourceRatio > targetRatio ? sourceH : sourceW / targetRatio;
+                    offCtx.drawImage(source, (sourceW - sw) / 2, (sourceH - sh) / 2,
+                        sw, sh, 0, 0, sampleW, sampleH);
+                } else {
+                    offCtx.drawImage(source, 0, 0, sampleW, sampleH);
+                }
+            } catch(e) { /* drawImage failed on incomplete image; safe to ignore */ }
             ctx.clearRect(0,0,cssW,cssH);
             ctx.imageSmoothingEnabled = false;
             ctx.drawImage(off, 0,0,sampleW,sampleH, 0,0,cssW,cssH);
@@ -115,7 +133,7 @@ export default function initLazyLoad() {
             const interval = setInterval(depixFN, FRAME_MS);
             depixFN();
         }
-
+			let failures = 0;
         function loadHighRes(){
             const highResSrc = img.dataset.src;
             if (!highResSrc) return;
@@ -131,7 +149,19 @@ export default function initLazyLoad() {
                     },100);
                 }
             };
-            hi.onerror = () => { img.removeAttribute('data-src'); canvas.remove(); };
+            hi.onerror = () => {
+                console.warn('[lazyLoad] High-res request failed:', highResSrc);
+
+                if (!img.isConnected) return;
+
+                if (failures++ < 4) {
+                    setTimeout(loadHighRes, Math.min(500 * 2 ** failures, 5000));
+                } else {
+                    canvas.remove();
+                    img.removeAttribute('data-lazy-loaded');
+                    // Preserve data-src for a future initialization attempt.
+                }
+            };
             hi.src = highResSrc;
         }
 

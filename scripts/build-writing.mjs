@@ -1,11 +1,14 @@
 /**
- * Writing builder. Each <h1> in src/assets/writing/posts/*.html is a post.
- * One source of truth: post fragments. Outputs are deterministic and can be committed.
- * Requires Node.js 18+, no external packages.
+ * Writing builder. HTML fragments and frontmatter Markdown are author sources.
+ * Outputs are deterministic, with a bundled build-time Markdown parser.
+ * Requires Node.js 18+, no runtime/browser dependencies.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {createRequire} from 'node:module';
+const {marked}=createRequire(import.meta.url)('./vendor/marked.cjs');
+marked.setOptions({gfm:true,breaks:false,headerIds:false,mangle:false});
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const assets = path.join(root, 'src/assets');
@@ -42,58 +45,129 @@ function dates(date, period, file, title) {
   if (date && period) throw new Error(`Use data-date or data-period, not both (${file})`);
   if (!date && !period) throw new Error(`Missing data-date or data-period on <h1> in ${file}`);
 }
-function parsePosts() {
-  if (!fs.existsSync(postsDir)) return [];
-  const files = fs.readdirSync(postsDir).filter(n => n.endsWith('.html') && !n.startsWith('_')).sort();
-  const posts = [], slugs = new Set();
-  for (const file of files) {
-    const src = fs.readFileSync(path.join(postsDir,file),'utf8').trim();
-    const pattern = /<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi;
-    const matches = [...src.matchAll(pattern)];
-    if (!matches.length) throw new Error(`No <h1> entry in ${file}`);
-    if (src.slice(0,matches[0].index).replace(/<!--[\s\S]*?-->/g,'').trim()) {
-      throw new Error(`Begin ${file} with <h1> (no wrapper or introductory prose)`);
-    }
-    matches.forEach((m, i) => {
-      const attrs = m[1];
-      const slug = attribute(attrs,'data-slug');
-      const date = attribute(attrs,'data-date');
-      const period = attribute(attrs,'data-period');
-      const tags = attribute(attrs,'data-tags').split(',').map(s=>s.trim()).filter(Boolean);
-      const title = plainText(m[2]);
-      const toc = attribute(attrs,'data-toc') || title;
-      if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) throw new Error(`Invalid data-slug in ${file}: ${slug}`);
-      if (!title) throw new Error(`Empty title in ${file}`);
-      if (Array.from(toc).length > 20) throw new Error(`Shorten data-toc in ${file} (max 20 characters): ${toc}`);
-      if (slugs.has(slug)) throw new Error(`Duplicate writing slug: ${slug}`);
-      dates(date,period,file,title);
-      slugs.add(slug);
-      const end = (matches[i+1]?.index ?? src.length);
-      const body = src.slice(m.index+m[0].length,end).trim();
-      const p = body.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1] || '';
-      const summary = excerpt(attribute(attrs,'data-summary') || p || title);
-      const link = `/project?${GENERATED_PREFIX}${slug}`;
-      posts.push({slug,date,period,tags,title,toc,summary,body,url:link,fullTitleHtml:m[2]});
-    });
+// The site's bracket shortcodes are NOT Markdown. Protect them before
+// parsing so block media never become <p>[img ...]</p>, and inline links
+// reach the existing parseContent() renderer with their quotes intact.
+export function compileWritingMarkdown(source) {
+  const saved=[];
+  const hold=(value,block)=>{
+    const index=saved.push(value)-1;
+    return block?`<div data-writing-shortcode="${index}"></div>`:`WRITINGSHORTCODE${index}END`;
+  };
+  const lines=source.replace(/\r\n?/g,'\n').split('\n');
+  const blockTags=new Set(['img','video','reader','carousel','brd','gallery','youtube']);
+  const prepared=[];
+  for(let i=0;i<lines.length;i++) {
+    const match=lines[i].trim().match(/^\[([a-z_]+)(?:\s[^\]]*)?\]/i);
+    if (!match||!blockTags.has(match[1].toLowerCase())) {prepared.push(lines[i]);continue;}
+    const tag=match[1], opener=i;
+    while(i+1<lines.length&&!lines[i].includes(`[/${tag}]`))i++;
+    const block=lines.slice(opener,i+1).join('\n').trim();
+    prepared.push('',hold(block,true),'');
   }
-  posts.sort((a,b) => (b.date||'').localeCompare(a.date||'') || a.slug.localeCompare(b.slug));
+  const raw=prepared.join('\n').replace(/\[(direct_a|a|btn)\b[^\]]*\][\s\S]*?\[\/\1\]/gi,m=>hold(m,false));
+  let html=marked.parse(raw);
+  html=html.replace(/<div data-writing-shortcode="(\d+)"><\/div>/g,(_m,n)=>saved[Number(n)]);
+  html=html.replace(/WRITINGSHORTCODE(\d+)END/g,(_m,n)=>saved[Number(n)]);
+  return html.trim();
+}
+function frontmatter(source,filename) {
+  const match=source.match(/^---\s*\n([\s\S]*?)\n---\s*\n/);
+  if(!match)throw new Error(`Markdown frontmatter missing in ${filename}`);
+  const props={};
+  for(const line of match[1].split('\n')) {
+    if(!line.trim()||line.trim().startsWith('#'))continue;
+    const pair=line.match(/^([\w-]+):\s*(.*)$/);
+    if(!pair)throw new Error(`Invalid frontmatter in ${filename}: ${line}`);
+    if(Object.hasOwn(props,pair[1]))throw new Error(`Duplicate frontmatter key: ${pair[1]}`);
+    let value=pair[2].trim();
+    if((value.startsWith('"')&&value.endsWith('"'))||(value.startsWith("'")&&value.endsWith("'")))value=value.slice(1,-1);
+    props[pair[1]]=value;
+  }
+  return {props,body:source.slice(match[0].length)};
+}
+function parsePosts() {
+  const sources=[
+    {dir:postsDir,defaultKind:'notes'},
+    {dir:path.join(assets,'writing/blog'),defaultKind:'blog'}
+  ];
+  const posts=[],slugs=new Set();
+  function append({slug,date,period,tags,title,toc,summary,body,fullTitleHtml,kind},file) {
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug||''))throw new Error(`Invalid data-slug in ${file}: ${slug}`);
+    if (!title)throw new Error(`Empty title in ${file}`);
+    if (Array.from(toc).length>20)throw new Error(`Shorten data-toc in ${file} (max 20 characters): ${toc}`);
+    if (slugs.has(slug))throw new Error(`Duplicate writing slug: ${slug}`);
+    if (!['blog','report','publication','notes'].includes(kind))throw new Error(`Unknown writing kind in ${file}: ${kind}`);
+    dates(date,period,file,title);slugs.add(slug);
+    const link=`/project?${GENERATED_PREFIX}${slug}`;
+    posts.push({slug,date,period,tags,title,toc,summary:excerpt(summary||body||title),body,url:link,fullTitleHtml,kind});
+  }
+  for(const {dir,defaultKind} of sources) {
+    if(!fs.existsSync(dir))continue;
+    for(const file of fs.readdirSync(dir).filter(n=>/\.(html|md)$/.test(n)&&!n.startsWith('_')).sort()) {
+      const src=fs.readFileSync(path.join(dir,file),'utf8').trim();
+      if(file.endsWith('.md')) {
+        const {props,body}=frontmatter(src,file);
+        const title=props.title?.trim();
+        const html=compileWritingMarkdown(body);
+        append({slug:props.slug||file.replace(/\.md$/,''),date:props.date||'',period:props.period||'',
+          title,toc:props.toc||title,kind:props.kind||defaultKind,
+          tags:(props.tags||'').split(',').map(s=>s.trim()).filter(Boolean),
+          summary:props.summary||html.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]||title,
+          body:html,fullTitleHtml:escapeHtml(title)},file);
+      } else {
+        const pattern=/<h1\b([^>]*)>([\s\S]*?)<\/h1>/gi;
+        const matches=[...src.matchAll(pattern)];
+        if(!matches.length)throw new Error(`No <h1> entry in ${file}`);
+        if(src.slice(0,matches[0].index).replace(/<!--[\s\S]*?-->/g,'').trim())throw new Error(`Begin ${file} with <h1>`);
+        matches.forEach((m,i)=>{
+          const attrs=m[1],title=plainText(m[2]),body=src.slice(m.index+m[0].length,matches[i+1]?.index??src.length).trim();
+          const tags=attribute(attrs,'data-tags').split(',').map(s=>s.trim()).filter(Boolean);
+          append({slug:attribute(attrs,'data-slug'),date:attribute(attrs,'data-date'),period:attribute(attrs,'data-period'),
+            tags,title,toc:attribute(attrs,'data-toc')||title,kind:attribute(attrs,'data-kind')||(tags.includes('report')?'report':defaultKind),
+            summary:attribute(attrs,'data-summary')||body.match(/<p\b[^>]*>([\s\S]*?)<\/p>/i)?.[1]||title,
+            body,fullTitleHtml:m[2]},file);
+        });
+      }
+    }
+  }
+  posts.sort((a,b)=>(b.date||'').localeCompare(a.date||'')||a.slug.localeCompare(b.slug));
   return posts;
 }
 
 function writingIndex(posts, lang='en') {
-  const intro = {
-    en: 'Notes, essays, experiments, and the occasional rather long report. New entries appear here when I finish writing them.',
-    fr: 'Notes, essais, expériences et rapports. Les articles paraissent ici dans leur langue d’origine.',
-    de: 'Notizen, Essays, Experimente und Berichte. Die Beiträge erscheinen in ihrer Originalsprache.',
-    ru: 'Заметки, эссе, эксперименты и отчёты. Записи публикуются на языке оригинала.',
-    jp: 'メモ、エッセイ、実験記録や技術レポート。記事は原文のまま掲載しています。',
+  // The site already supplies the hero, typefaces, article typography and
+  // link styling. Keep this a single chronological list with just one
+  // project-type accent; don't introduce a second page layout.
+  const words = {
+    en:{publication:'Publication',blog:'Blog',empty:'No writing yet.'},
+    fr:{publication:'Publication',blog:'Blog',empty:'Aucun article pour le moment.'},
+    de:{publication:'Publikation',blog:'Blog',empty:'Noch keine Beiträge.'},
+    ru:{publication:'Публикация',blog:'Блог',empty:'Публикаций пока нет.'},
+    jp:{publication:'出版物',blog:'ブログ',empty:'まだ記事はありません。'}
   }[lang];
   const entries = posts.map(p => {
-    const time = p.date ? `<time datetime="${p.date}">${p.date}</time>` : escapeHtml(p.period);
-    const ts = p.tags.length ? ` · ${escapeHtml(p.tags.join(', '))}` : '';
-    return `  <h1 id="${p.slug}" data-toc="${escapeHtml(p.toc)}">[direct_a href="${p.url}"]${escapeHtml(p.title)}[/direct_a]</h1>\n  <p><small>${time}${ts}</small></p>\n  <p>${escapeHtml(p.summary)}</p>\n`;
+    const type = p.kind === 'report' || p.kind === 'publication' ? 'publication' : 'blog';
+    const date = p.date
+      ? `<time datetime="${p.date}">${p.date}</time>`
+      : escapeHtml(p.period);
+    const tags = p.tags.length
+      ? `<span class="writing-entry-tags">${escapeHtml(p.tags.join(', '))}</span>`
+      : '';
+    return `<li class="writing-entry" data-writing-type="${type}">
+      <div class="writing-entry-meta">
+        <span class="writing-entry-kind">${words[type]}</span>
+        <small>${date}</small>${tags}
+      </div>
+      <h2 class="writing-entry-title" id="${p.slug}" data-toc="${escapeHtml(p.toc)}">${escapeHtml(p.title)}</h2>
+      <p class="writing-entry-summary">${escapeHtml(p.summary)}</p>
+      <a class="writing-entry-hitbox" href="${escapeHtml(p.url)}" data-pointer aria-labelledby="${p.slug}"></a>
+    </li>`;
   }).join('\n');
-  return `<div>\n  <p>${intro} [a href="/assets/rss.xml"]RSS[/a]</p>\n\n${entries}</div>\n`;
+  return `<div class="writing-index">
+    <p class="writing-rss">[a href="/assets/rss.xml"]RSS[/a]</p>
+    <ol class="writing-list">${entries || `<li class="writing-empty">${words.empty}</li>`}</ol>
+  </div>\n`;
 }
 
 function rssArticle(body) {
@@ -138,7 +212,7 @@ function main() {
   for (const p of posts) hidden.items.push({name:GENERATED_PREFIX+p.slug,displayName:p.title,url:`writing-posts/${p.slug}.html`,image:'',directURL:false,desc:p.summary});
   const files = new Map();
   files.set(jsonFile,JSON.stringify(projectJson,null,2)+'\n');
-  files.set(path.join(assets,'writing.json'),JSON.stringify(posts.map(p=>({id:p.slug,title:p.title,date:p.date||null,period:p.period||null,url:p.url,tags:p.tags,summary:p.summary})),null,2)+'\n');
+  files.set(path.join(assets,'writing.json'),JSON.stringify(posts.map(p=>({id:p.slug,title:p.title,date:p.date||null,period:p.period||null,url:p.url,tags:p.tags,summary:p.summary,kind:p.kind})),null,2)+'\n');
   files.set(path.join(assets,'rss.xml'),rss(posts));
   files.set(path.join(assets,'site-content/publications.html'),writingIndex(posts));
   for (const lang of ['fr','de','ru','jp']) files.set(path.join(assets,`site-content/lang-${lang}/publications.html`),writingIndex(posts,lang));

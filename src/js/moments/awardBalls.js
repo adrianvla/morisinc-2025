@@ -46,9 +46,9 @@ let inst = null;
 // ("morisinc.net" -> "morisinc_net"), so match the normalized key.
 export function syncAwardBalls() {
     if (window.innerWidth < 600) { destroy(); return; }
-    const onAbout = /^\/about\/?$/.test(window.location.pathname);
+    // const onAbout = /^\/about\/?$/.test(window.location.pathname);
     const onMorisinc = getProjectName() === "morisinc_net";
-    if (onAbout || onMorisinc) {
+    if (onMorisinc) {
         if (!inst) inst = spawn();
     } else {
         dropAwardBalls();

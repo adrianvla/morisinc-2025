@@ -21,14 +21,14 @@
         "url": "morisinc-net.html",
         "image": "/assets/img/morisinc-net.png",
         "directURL": false,
-        "desc": "The website you are using: a custom interface for moving between projects, writing and old experiments."
+        "desc": "This site, with its project navigator, writing, and a few unnecessary moving parts."
       },
       {
-        "name": "Smart Clock",
-        "url": "clock.html",
-        "image": "/assets/img/clock.png",
+        "name": "Business Card",
+        "url": "business-card.html",
+        "image": "/assets/img/header-business-card.webp",
         "directURL": false,
-        "desc": "A programmable Raspberry Pi Zero matrix clock with editable widgets and a browser-based screen editor."
+        "desc": "Electronic nRF52 card with NFC, BLE and motion input"
       }
     ]
   },
@@ -36,53 +36,46 @@
     "category": "Explore",
     "items": [
       {
+        "name": "Timeline",
+        "url": "all-work.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Projects, studies, and a few other things along the way."
+      },
+      {
         "name": "Research",
         "url": "research.html",
         "image": "",
         "directURL": false,
-        "desc": "Questions explored through published research and engineering work."
+        "desc": "Questions I'm pursuing, and what I build to investigate them."
       },
       {
         "name": "Software",
         "url": "software.html",
         "image": "",
         "directURL": false,
-        "desc": "Software products, applications, and web systems."
+        "desc": "Applications, websites and the tools around them."
       },
       {
         "name": "Hardware",
         "url": "hardware.html",
         "image": "",
         "directURL": false,
-        "desc": "Hardware, embedded systems, and device interfaces."
+        "desc": "Devices, embedded software and processor designs."
       },
       {
         "name": "Games",
         "url": "games.html",
         "image": "",
         "directURL": false,
-        "desc": "Games and interactive projects."
+        "desc": "Minecraft maps and servers, games of my own, and earlier experiments."
       },
       {
         "name": "Libraries",
         "url": "libraries.html",
         "image": "",
         "directURL": false,
-        "desc": "Reusable software libraries and tools."
-      },
-      {
-        "name": "Archive",
-        "url": "archive.html",
-        "image": "",
-        "directURL": false,
-        "desc": "Projects grouped by historical or retired status."
-      },
-      {
-        "name": "Browse",
-        "url": "all-work.html",
-        "image": "",
-        "directURL": false,
-        "desc": "More projects, prototypes, and experiments, including work that never went on GitHub."
+        "desc": "Rendering code and reusable tools."
       }
     ]
   },
@@ -94,14 +87,16 @@
         "url": "all-work.html",
         "image": "",
         "directURL": false,
-        "desc": "Compatible alias for the Project Index."
+        "desc": "",
+        "displayName": "Timeline"
       },
       {
         "name": "Explore",
-        "url": "explore.html",
+        "url": "all-work.html",
         "image": "",
         "directURL": false,
-        "desc": "Browse published projects by subject and lifecycle."
+        "desc": "Timeline of projects, studies and other work.",
+        "displayName": "Timeline"
       },
       {
         "name": "quick!",
@@ -122,49 +117,49 @@
         "url": "geo-game.html",
         "image": "/assets/img/geo-game.webp",
         "directURL": false,
-        "desc": "A functional Firebase-backed multiplayer geography game; known bugs remain."
+        "desc": "A multiplayer geography game I built while learning to manage shared state with Firebase."
       },
       {
         "name": "mCall",
         "url": "mcall.html",
         "image": "/assets/img/mcall.webp",
         "directURL": false,
-        "desc": "A functional historical peer-to-peer conferencing application with participant-controlled connections and known limitations."
+        "desc": "WebRTC calls where participants can choose which peers to connect to."
       },
       {
         "name": "IoT Home Automation",
         "url": "iot.html",
         "image": "/assets/img/iot.webp",
         "directURL": false,
-        "desc": "A Raspberry Pi home-automation system with a custom browser interface for controlling configured devices; later retired."
+        "desc": "I built this Raspberry Pi dashboard for controlling devices by room. Walking to the light switch turned out to be easier."
       },
       {
         "name": "mLearn website",
         "url": "https://mlearn.kikan.net",
         "image": "/assets/img/mlearn-morisinc-net.png",
         "directURL": true,
-        "desc": "The current website for the mLearn application."
+        "desc": ""
       },
       {
         "name": "meteor-m.com",
         "url": "https://meteor-m.com",
         "image": "/assets/img/meteor-m-com.png",
         "directURL": true,
-        "desc": "A published website using a modified version of DynWeb."
+        "desc": "A website I built with a modified DynWeb loader, adding search and tagging."
       },
       {
         "name": "2022 morisinc.net",
         "url": "https://m2022.morisinc.net",
         "image": "/assets/img/old-morisinc-net.png",
         "directURL": true,
-        "desc": "A distinct creative website from 2022, preserved as a historical site."
+        "desc": "My 2022 portfolio experiment with huge typography and transitions."
       },
       {
         "name": "8BIT.js",
         "url": "8bit-js.html",
         "image": "/assets/img/8bitjs.png",
         "directURL": false,
-        "desc": "A production-intended JavaScript sprite library using Canvas and sprite sheets, with scrolling, parallax, and particle effects."
+        "desc": "My Canvas sprite library for sprite sheets, scrolling backgrounds, parallax, and particles."
       },
       {
         "name": "M5 Geiger Counter",
@@ -192,7 +187,7 @@
         "url": "https://keke.morisinc.net",
         "image": "/assets/img/keke-morisinc-net.png",
         "directURL": true,
-        "desc": "A website documenting Minecraft creations and maps."
+        "desc": "The site where I published Minecraft maps, datapacks, and other creations."
       },
       {
         "name": "about",
@@ -213,7 +208,7 @@
         "url": "publications.html",
         "image": "",
         "directURL": false,
-        "desc": "Writing: published reports and writing.",
+        "desc": "Reports, notes, and essays.",
         "displayName": "Writing"
       },
       {
@@ -221,12 +216,13 @@
         "url": "all-work.html",
         "image": "",
         "directURL": false,
-        "desc": "Earlier route alias"
+        "desc": "",
+        "displayName": "Timeline"
       },
       {
         "name": "Minecraft",
         "url": "minecraft.html",
-        "image": "",
+        "image": "/assets/img/header-minecraft.webp",
         "directURL": false,
         "desc": "Maps, datapacks, servers, and videos from my Minecraft years"
       },
@@ -247,23 +243,23 @@
       {
         "name": "MWatch",
         "url": "mwatch.html",
-        "image": "",
+        "image": "/assets/img/header-mwatch.webp",
         "directURL": false,
         "desc": "An early GSM wristwatch assembled from repackaged MT2502 hardware"
       },
       {
         "name": "XWatch",
         "url": "xwatch.html",
-        "image": "",
+        "image": "/assets/img/header-xwatch.webp",
         "directURL": false,
-        "desc": "A separate watch UI and firmware built around an M5Stack"
+        "desc": "An M5Stack watch I built with a clock, alarm, sleep timer, and SD-card music player."
       },
       {
-        "name": "Business Card",
-        "url": "business-card.html",
-        "image": "",
+        "name": "Smart Clock",
+        "url": "clock.html",
+        "image": "/assets/img/clock.png",
         "directURL": false,
-        "desc": "Electronic nRF52 card with NFC, BLE and motion input"
+        "desc": "A programmable Raspberry Pi Zero matrix clock with editable widgets and a browser-based screen editor."
       },
       {
         "name": "Smart Glasses",
@@ -282,14 +278,14 @@
       {
         "name": "Image Models",
         "url": "image-models.html",
-        "image": "",
+        "image": "/assets/img/header-image-models.webp",
         "directURL": false,
         "desc": "Experiments with Stable Diffusion character LoRAs and prompts"
       },
       {
         "name": "Simulation",
         "url": "simulation.html",
-        "image": "",
+        "image": "/assets/img/header-simulation.webp",
         "directURL": false,
         "desc": "Verlet physics and voxel rendering experiments"
       },
@@ -299,6 +295,45 @@
         "image": "",
         "directURL": false,
         "desc": "Selected childhood coding and hardware experiments"
+      },
+      {
+        "name": "Life",
+        "url": "life.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Mathematics, languages, music, design and communities.",
+        "displayName": "Study & art"
+      },
+      {
+        "name": "Archive",
+        "url": "archive.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Older projects and things I no longer maintain.",
+        "displayName": "Earlier work"
+      },
+      {
+        "name": "Browse",
+        "url": "all-work.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Timeline of projects, studies and other work.",
+        "displayName": "Timeline"
+      },
+      {
+        "name": "Intelligent Subtitles",
+        "url": "intelligent-subtitles.html",
+        "image": "/assets/img/author-media/subtitles/01-pitch-accent-popup.png",
+        "directURL": false,
+        "desc": "I used Anki to colour Japanese subtitles according to what I knew. That idea later grew into mLearn."
+      },
+      {
+        "name": "Writing--initial-commit",
+        "displayName": "First Contact",
+        "url": "writing-posts/initial-commit.html",
+        "image": "",
+        "directURL": false,
+        "desc": "Bottom text. You will be onboarded onto my thoughts and ideas."
       },
       {
         "name": "Writing--cpu-diploma-booklet",

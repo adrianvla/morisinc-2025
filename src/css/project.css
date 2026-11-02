@@ -69,3 +69,106 @@ pre{
     position: relative;
     box-shadow:0 0 5px #0000004a;
 }
+
+/* Shared media mosaic: scoped to authored project content only.
+   Primary images get quadtree-like prominence; later rounds occupy smaller
+   cells. Existing authored carousels and the site's font system are untouched. */
+section.content .project-media-gallery {
+    margin: 20px 0;
+    padding: 8px 0;
+    border-top: 1px solid var(--black);
+    border-bottom: 1px solid var(--black);
+}
+section.content .project-media-mosaic { min-width: 0; }
+section.content .project-media-grid {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-auto-flow: dense;
+    grid-auto-rows: clamp(52px, 8vw, 120px);
+    gap: 8px;
+}
+section.content .project-media-tile { position: relative; min-width: 0; margin: 0; overflow: hidden; }
+section.content .project-media-tile.is-featured { grid-column: span 2; grid-row: span 2; }
+section.content .project-media-tile.is-primary { grid-column: span 2; grid-row: span 1; }
+section.content .project-media-tile.is-secondary { grid-column: span 1; grid-row: span 1; }
+section.content .project-media-tile a {
+    display: block;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    border: 1px solid var(--black);
+    background: var(--primary);
+    box-sizing: border-box;
+}
+section.content .project-media-tile a:focus-visible {
+    outline: 2px solid var(--black);
+    outline-offset: -3px;
+}
+section.content .project-media-tile .pixelation-wrapper,
+section.content .project-media-tile img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+section.content .project-media-tile figcaption {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    margin: 0;
+    box-sizing: border-box;
+    font: inherit;
+    font-size: .76em;
+    line-height: 1.15;
+    color: var(--background);
+    background: var(--black);
+    padding: .4em .55em;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    transform: translateY(100%);
+    transition: transform .18s ease-out;
+}
+section.content .project-media-tile figcaption span,
+section.content .project-media-tile figcaption small { display: block; }
+section.content .project-media-tile figcaption small { font-size: .85em; }
+section.content .project-media-tile:hover figcaption,
+section.content .project-media-tile:focus-within figcaption { transform: translateY(0); }
+section.content .project-media-more,
+section.content .project-media-archive { margin-top: 8px; }
+section.content .project-media-more summary,
+section.content .project-media-archive summary {
+    display: list-item;
+    cursor: pointer;
+    padding: .3em .5em;
+    border: 1px solid var(--black);
+}
+section.content .project-media-more[open] .project-media-mosaic,
+section.content .project-media-archive[open] .project-media-mosaic { margin-top: 8px; }
+@media (max-width: 780px) {
+    section.content .project-media-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: clamp(58px, 13vw, 105px);
+        gap: 6px;
+    }
+    section.content .project-media-tile.is-featured { grid-column: span 2; grid-row: span 2; }
+    section.content .project-media-tile.is-primary { grid-column: span 2; grid-row: span 1; }
+    section.content .project-media-tile.is-secondary { grid-column: span 1; grid-row: span 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    section.content .project-media-tile figcaption { transition: none; }
+}
+
+/* v40: compiled hero raster. Reuse the site's existing lazy-load image. */
+section.project .project-hero-mosaic {
+    position:absolute; inset:0; z-index:0; overflow:hidden;
+    pointer-events:none; background:var(--background);
+}
+section.project .project-hero-mosaic > img,
+section.project .project-hero-mosaic > .pixelation-wrapper,
+section.project .project-hero-mosaic > .pixelation-wrapper img {
+    position:absolute; inset:0; width:100%; height:100%;
+    display:block; object-fit:cover;
+}
+section.project .project-hero-mosaic > .pixelation-wrapper {overflow:hidden;}
+section.project .project-hero-mosaic ~ h1 { z-index:2; }
