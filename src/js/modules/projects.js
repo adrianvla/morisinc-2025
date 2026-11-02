@@ -1,6 +1,10 @@
 import $ from "jquery";
 import {getProjectName, isOtherPage} from "./pathDetector";
+import {insertProjectMedia} from "./projectMedia.mjs";
 import {initAutoFitText, fitWhenFontsReady} from "./autoFitText";
+import {normalizeWritingTitles} from "./writingTypography.mjs";
+import {markWritingArticle} from "./writingTypography.mjs";
+import {protectWritingPunctuation} from "./writingTypography.mjs";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import {SplitText} from "gsap/SplitText";
@@ -10,6 +14,7 @@ import yeast from "yeast";
 import {turnOnNeon, turnOffNeon, destroyAllNeonsExceptSign} from "./neons";
 import initLazyLoad from "./lazyLoad";
 import Matter from "matter-js";
+import initTimeline from "./timeline";
 import {isMobileDevice} from "../utils/isMobileDevice";
 
 gsap.registerPlugin(ScrollTrigger, ScrambleTextPlugin);
@@ -422,7 +427,7 @@ function parseContent(content) {
     parsed = parsed.replace(/\[video src="([^"]+)"\](.*?)\[\/video\]/g, function(match, img_src, text) {
         return `<div class="video">
 <div class="header">${text || "video.mp4"}</div>
-<video><source src="${img_src}">Your browser does not support the video tag.</video>
+<video><source src="${img_src.replace('img','img-low-res')}">Your browser does not support the video tag.</video>
 <div id="video-controls" class="controls" data-state="hidden">
   <button id="play-pause" type="button" data-state="play" data-pointer>${playIcon()}</button>
   <button id="stop" type="button" data-state="stop" data-pointer>&nbsp;</button>
@@ -806,7 +811,9 @@ function generateProject(current_container){
             if (existing404 && existing404._cleanup404) existing404._cleanup404();
         } catch { /* existing404._cleanup404 may not exist; safe to ignore */ }
 
+        document.querySelectorAll("[data-timeline]").forEach(root => root._timelineCleanup?.());
         $("main").html("");
+        const isWritingArticle = markWritingArticle(document.querySelector('main'), name, p.name);
         //create section
         if(!is404){
             if(p?.image)
@@ -828,6 +835,12 @@ function generateProject(current_container){
                 ${parseContent(content)}
             </section>
         `);
+        // Normalize only visible Writing article headings before auto-fitting fonts.
+        if (p.name.startsWith('Writing--')) {
+            normalizeWritingTitles(document);
+            protectWritingPunctuation(document);
+        }
+        await insertProjectMedia(document.querySelector('section.content'),p.name);
         $(".s1 .projects").append(`<h4 class="pill"><span>${getTranslation("Contents")}</span></h4>`);
         gsap.timeline().set(current_container,{
             position:"absolute"
@@ -862,6 +875,7 @@ function generateProject(current_container){
         //prep carousel
         //wrap each .carousel img in a div
         document.querySelectorAll(".carousel img").forEach(l=>{
+            const carousel = l.closest(".carousel");
             const wrapper = document.createElement("div");
             wrapper.className = "carousel-item";
             wrapper.appendChild(l);
@@ -870,7 +884,7 @@ function generateProject(current_container){
             l.style.objectFit = "cover";
             l.style.objectPosition = "center";
             l.style.pointerEvents = "none"; // Disable pointer events for carousel images
-            $(".carousel").append(wrapper);
+            carousel.appendChild(wrapper);
         });
 
         if(is404) init404();
@@ -878,9 +892,15 @@ function generateProject(current_container){
         hookAllReaders();
         initAutoFitText();
         fitWhenFontsReady();
+        if (isWritingArticle) {
+            document.fonts.load('400 100px "SterionWritingSafe"')
+                .then(() => requestAnimationFrame(initAutoFitText))
+                .catch(() => {});
+        }
         await makeAllHeaders();
         initLazyLoad();
         initCarousel();
+        document.querySelectorAll("[data-timeline]").forEach(root => initTimeline(root));
 
         const els = document.querySelectorAll("section.content h2, section.content h3, section.content h4, section.content h5, section.content h6");
         els.forEach(p => {
@@ -891,6 +911,9 @@ function generateProject(current_container){
 
         const els2 = document.querySelectorAll("section.content p, section.content li");
         els2.forEach(p => {
+            // Leave Writing list rows intact: SplitText rewrites descendants,
+            // including the full-row article navigation anchor.
+            if (p.closest('.writing-entry')) return;
             const mySplitText = new SplitText(p, {
                 type: "words"
             });

@@ -1,0 +1,99 @@
+/* The Writing page uses the site's existing hero, spacing, fonts and links.
+   Only the publication/blog distinction belongs to this stylesheet. */
+.writing-index .writing-rss {
+  text-align: right;
+  margin: 0 0 .75em;
+}
+.writing-index .writing-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.writing-index .writing-entry {
+  position: relative;
+  --writing-accent: var(--primary);
+  margin: 0;
+  padding: 12px 16px;
+  font-size: 1rem;
+  border-top: 1px solid var(--black);
+  border-left: 6px solid var(--writing-accent);
+}
+.writing-index .writing-entry:last-child {
+  border-bottom: 1px solid var(--black);
+}
+.writing-index .writing-entry[data-writing-type="publication"] {
+  --writing-accent: var(--primary);
+}
+.writing-index .writing-entry[data-writing-type="blog"] {
+  --writing-accent: var(--secondary);
+}
+.writing-index .writing-entry-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 12px;
+}
+.writing-index .writing-entry-kind {
+  padding: 2px 7px;
+  background: var(--writing-accent);
+  border: 1px solid var(--black);
+}
+.writing-index .writing-entry-tags {
+  font-size: .8em;
+}
+.writing-index .writing-entry-title {
+  margin: .35em 0 .2em;
+  font-size: clamp(1.35rem, 2.5vw, 1.95rem);
+  line-height: 1.25;
+  color: var(--writing-accent);
+  overflow-wrap: anywhere;
+}
+.writing-index .writing-entry-title a {
+  color: var(--writing-accent);
+}
+.writing-index .writing-entry-summary {
+  max-width: 85ch;
+  margin: .3em 0 0;
+}
+.writing-index .writing-empty {
+  border-top: 1px solid var(--black);
+  padding: 12px 6px;
+}
+
+/* The clickable area is the whole row, without changing its typography. */
+.writing-index .writing-entry-hitbox {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: block;
+}
+.writing-index .writing-entry:hover,
+.writing-index .writing-entry:focus-within {
+  box-shadow: inset 0 0 0 1px var(--black);
+}
+.writing-index .writing-entry:hover .writing-entry-title,
+.writing-index .writing-entry:focus-within .writing-entry-title {
+  text-decoration: underline;
+  text-underline-offset: .12em;
+}
+.writing-index .writing-entry:focus-within {
+  outline: 2px solid var(--black);
+  outline-offset: -2px;
+}
+
+/* Writing articles use the original Sterion lettering; ASCII hyphen is
+   excluded because its glyph is a decorative STERION logo, not punctuation.
+   Fall back to the site's existing mono font for that character only.
+   This works even when a previously generated title still contains ASCII '-'. */
+@font-face {
+  font-family: 'SterionWritingSafe';
+  src: url('../assets/fonts/sterion-font/Sterion-BLLld.woff2') format('woff2');
+  font-weight: normal;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-002C, U+002E-10FFFF;
+}
+main.is-writing-article section.project.hero h1,
+main.is-writing-article section.content h1 {
+  font-family: 'SterionWritingSafe', 'PP Neue Montreal Mono', monospace;
+}

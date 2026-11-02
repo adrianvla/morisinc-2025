@@ -32,6 +32,7 @@ import {isMobileDevice, testForMobile} from "./utils/isMobileDevice";
 import leaveBecauseOfLang from "./transitions/leave/lang";
 // console.log("%cLOADED index.js", "color: #0f0; font-weight: bold; font-size: 20px; text-decoration: underline;");
 // Initialize BarbaJS with enhanced transitions
+/* v43: inspector exit shares the GSAP leave timeline. */
 barba.init({
     debug: false,
     preventRunning: true,

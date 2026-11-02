@@ -10,3 +10,5 @@ import './neons.css';
 import './sign.css';
 import './project.css';
 import './mobile.css';
+import './writing.css';
+import './timeline.css';

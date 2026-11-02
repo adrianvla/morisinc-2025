@@ -8,9 +8,14 @@
     "dev": "webpack serve --mode development",
     "build": "webpack --mode production",
     "writing": "node scripts/build-writing.mjs",
-    "prebuild": "node scripts/build-writing.mjs",
-    "predev": "node scripts/build-writing.mjs",
-    "postbuild": "node scripts/build-writing.mjs --copy-to-dist"
+    "prebuild": "node scripts/build-timeline.mjs && node scripts/build-project-media.mjs && node scripts/build-writing.mjs",
+    "predev": "node scripts/build-timeline.mjs && node scripts/build-project-media.mjs && node scripts/build-writing.mjs",
+    "postbuild": "node scripts/build-writing.mjs --copy-to-dist && node scripts/build-project-media.mjs --copy-to-dist",
+    "timeline": "node scripts/build-timeline.mjs && node scripts/build-project-media.mjs",
+    "test:timeline": "node --test tests/timeline.test.mjs tests/timeline-unified.test.mjs tests/timeline-personal-dates.test.mjs tests/timeline-horizontal.test.mjs tests/timeline-transport.test.mjs tests/timeline-history-v12.test.mjs tests/timeline-clean-edge.test.mjs tests/timeline-media-v20.test.mjs tests/timeline-cursor-v22.test.mjs tests/timeline-media-v23.test.mjs tests/timeline-inspector-v23.test.mjs tests/timeline-direct-links-drag-v24.test.mjs",
+    "timeline:frames": "node scripts/extract-timeline-video-frames.mjs",
+    "project:media": "node scripts/build-project-media.mjs",
+    "test:project-media": "node --test tests/project-media-v35.test.mjs tests/project-media-v36.test.mjs tests/project-media-v37.test.mjs tests/project-hero-v40.test.mjs"
   },
   "private": true,
   "keywords": [],

@@ -7,8 +7,9 @@ import {getCurrentLanguage, getTranslation} from "./translator";
 import {colors} from "./changeTheme";
 import initLazyLoad from "./lazyLoad";
 import {initAutoFitText, fitWhenFontsReady} from "./autoFitText";
+import {loadProjectMedia, mediaForRoute, renderProjectHeroMedia} from "./projectMedia.mjs";
 let index = 0;
-function addProject(name, desc, img_src, directURL, url){
+function addProject(name, desc, img_src, directURL, url, mediaRecord){
     const myId = yeast().replaceAll('-', '_').replaceAll(".", "_");
     let clickable = $(`<div class="project neon" id="${myId}">${name}</div>`);
     $(".s1 .projects").append(clickable);
@@ -17,10 +18,16 @@ function addProject(name, desc, img_src, directURL, url){
         turnOffNeon(document.querySelector(`#${myId}`));
     }
 
+    // The same recursive media collage used by project-page heroes. The
+    // traditional author-selected cover always takes precedence.
+    const artwork = img_src
+        ? `<img data-src="${img_src}" src="${img_src.replace('img','img-low-res')}" alt="${name}">`
+        : renderProjectHeroMedia(mediaRecord);
+
     let section = $(`<section class="project" id="section-${myId}" style="--border:${colors[index]}" data-change-color-index="${index}">
                 <h1>${name}</h1>
                 <h2>${desc}</h2>
-                <img data-src="${img_src}" src="${img_src.replace('img','img-low-res')}" alt="${name}">
+                ${artwork}
             </section>`);
     $("main.main-content").append(section);
     $(section).on("click", ()=>{
@@ -41,31 +48,6 @@ function addProject(name, desc, img_src, directURL, url){
 }
 
 
-// Sidebar-only destinations. They are pages, not full-screen home showcases;
-// only Selected projects participate in the scroll/neon section index.
-function addExploreLink(project) {
-    const href = project.directURL
-        ? project.url
-        : `/project?${project.name.replaceAll(' ', '-').replaceAll('.', '_')}`;
-    const link = $('<a class="project explore-link" data-pointer></a>');
-    link.text(getTranslation(project.name));
-    link.attr('href', href);
-    link.css({
-        color: 'var(--neon-green-off)',
-        textDecoration: 'none',
-        cursor: 'none'
-    });
-    link.on('click', event => {
-        if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-        if (project.directURL) return;
-        event.preventDefault();
-        event.stopPropagation();
-        window.redirectType = 'home-to-project';
-        barba.go(href);
-    });
-    $('.s1 .projects').append(link);
-}
-
 function fetchProjects() {
     index = 0;
     $(".s1 .projects").html("");
@@ -81,9 +63,10 @@ function fetchProjects() {
                     url: '/assets/projects.json',
                     method: 'GET',
                     dataType: 'json',
-                    success: function(data) {
+                    success: async function(data) {
                         // console.log(data);
                         try {
+                            const mediaManifest = await loadProjectMedia();
                             // Process each category
                             data.forEach(category => {
                                 if(category.category === "HIDDEN") return;
@@ -98,11 +81,8 @@ function fetchProjects() {
                                     if(project.name in translations)
                                         if(currentLang in translations[project.name])
                                             desc = translations[project.name][currentLang];
-                                    if (category.category === "Explore") {
-                                        addExploreLink(project);
-                                    } else {
-                                        addProject(project.name, desc, project.image, project.directURL, project.url);
-                                    }
+                                    addProject(project.name, desc, project.image, project.directURL,
+                                        project.url, mediaForRoute(mediaManifest, project.name));
                                 });
                             });
                             // Fit in the same task as insertion: the intro
