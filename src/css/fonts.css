@@ -1,14 +1,7 @@
-/* Fonts are WOFF2 (converted from TTF/OTF with fonttools; originals kept alongside).
+/* Fonts are WOFF2 (converted from TTF/OTF with fonttools; source files are NOT in git, see _local-backup/).
    LogoPixies + DotGothic16 use stable /assets/ paths so the Japanese face can be
    preloaded from the document head before bundle.js parses. */
 
-@font-face {
-  font-family: 'Fit';
-  src: url('../assets/fonts/fit-variable/Fit_Variable_Normal.woff2') format('woff2');
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
 @font-face {
   font-family: 'Sterion';
   src: url('../assets/fonts/sterion-font/Sterion-BLLld.woff2') format('woff2');

@@ -1,4 +1,6 @@
-Logopixies-subset.woff2 is a subset of Logopixies-owwBB.ttf (full font, kept here).
+Logopixies-subset.woff2 is a subset of Logopixies-owwBB.ttf. The full font is NOT in git:
+it lives in _local-backup/src/assets/fonts/logopixies/ (gitignored). Copy it back here before resubsetting,
+then delete it again before committing.
 
 It covers: every character appearing in ALL shipped text sources
 (src/assets/site-content/lang-jp/**, src/js/modules/translator.js,
