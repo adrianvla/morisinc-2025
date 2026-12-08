@@ -19,3 +19,19 @@ AUTHOR OR COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
 DEALINGS IN THE SOFTWARE.
+
+----------------------------------------------------------------------------
+THIRD-PARTY MATERIAL
+
+The notice above covers only work authored by Adrian Vlasov. It does not
+cover third-party material in this repository, which remains the property
+of its respective owners and is used under their own licenses. Nothing in
+this repository grants any rights to it. In particular:
+
+- Font files under src/assets/fonts/ (Sterion, PP Neue Montreal Mono,
+  PP Pangram Sans Rounded, OffBit, Teknaf, LogoPixies, Y224, DotGothic16)
+  belong to their foundries and designers. They are included only as web
+  fonts for this site. Do not reuse them; obtain them from their authors.
+  Y224 and DotGothic16 are licensed under the SIL Open Font License 1.1.
+- Third-party JavaScript libraries are under their own licenses
+  (see bundle.js.LICENSE.txt in the built output).
